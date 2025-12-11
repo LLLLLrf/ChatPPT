@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI PPT 生成器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>AI PPT 生成器</h1>
+        <p>输入业务描述，自动生成可编辑的 PPT 风格页面</p>
+      </div>
+      <div class="export-buttons">
+        <button id="export-html-btn" class="top-btn" disabled>导出 HTML</button>
+        <button id="export-pptx-btn" class="top-btn" disabled>导出 PPTX</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>1. 描述需求</h2>
+        <form id="generate-form">
+          <label>
+            场景 & 目标
+            <textarea
+              name="description"
+                rows="6"
+                placeholder="例如：介绍公司AI战略，3页结构，突出落地案例..."
+                required
+              ></textarea>
+            </label>
+            <label>
+              风格/主题偏好
+              <select name="theme">
+                <option value="">自动推荐</option>
+                <option value="business sleek">商务·简洁</option>
+                <option value="tech neon">科技·霓虹</option>
+                <option value="education warm">教育·暖色</option>
+                <option value="minimal black">极简·黑白</option>
+              </select>
+            </label>
+            <button type="submit" class="primary-btn">生成 PPT</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>2. 微调内容</h2>
+          <form id="update-form">
+            <label>
+              修改指令
+              <textarea
+                name="instructions"
+                rows="4"
+                placeholder="例如：增加数据页；第2页背景改为深蓝；添加总结页"
+              ></textarea>
+            </label>
+            <button type="submit" class="secondary-btn" disabled>应用修改</button>
+          </form>
+          <div class="status" id="status"></div>
+        </section>
+      </main>
+
+      <section class="slides-wrapper">
+        <div class="slides-toolbar">
+          <div>
+            <h2>AI 生成结果</h2>
+            <span id="slide-count">暂无内容</span>
+          </div>
+          <div class="slides-controls">
+            <button id="copy-current" class="mini-btn" disabled>复制当前页</button>
+            <button id="prev-slide" class="ghost-btn" disabled>上一页</button>
+            <button id="next-slide" class="primary-btn" disabled>下一页</button>
+          </div>
+        </div>
+
+        <div class="slides-stage">
+          <div id="slides-track" class="slides-track"></div>
+          <div class="slides-indicator" id="slide-indicator">0 / 0</div>
+        </div>
+
+        <div class="slides-thumbs" id="slides-thumbs">
+          <p class="thumb-empty">生成完成后在此快速跳页</p>
+        </div>
+      </section>
+
+      <template id="slide-canvas-template">
+        <div class="slide-canvas">
+          <div class="canvas-overlay"></div>
+          <div class="canvas-content">
+            <header class="canvas-head">
+              <h3 class="canvas-title"></h3>
+              <p class="canvas-subtitle"></p>
+            </header>
+            <div class="canvas-body">
+              <ul class="canvas-bullets"></ul>
+              <div class="canvas-visual"></div>
+            </div>
+            <footer class="canvas-notes"></footer>
+          </div>
+        </div>
+      </template>
+
+      <template id="slide-thumb-template">
+        <button class="slide-thumb">
+          <span class="thumb-index"></span>
+          <span class="thumb-title"></span>
+        </button>
+      </template>
+
+      <script src="./app.js" type="module"></script>
+      <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    </body>
+  </html>
+
